@@ -1,0 +1,24 @@
+.tabla-container {
+  overflow-y: auto;
+  margin-top: 20px;
+}
+
+.paginacion {
+  display: flex;
+  gap: 5px;
+  margin-top: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.pagina-activa {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+}
+
+.tabla-container .tabla-productos tbody td{
+  display: grid;
+  grid-column: auto;
+ 
+}

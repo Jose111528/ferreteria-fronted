@@ -1,0 +1,191 @@
+/* --- ESTILOS DESKTOP (Como los tenías) --- */
+.grid-container {
+  display: grid;
+  grid-template-columns: 250px 1fr; /* 2 columnas en desktop */
+  height: 100vh; /* Ocupa todo el alto */
+  width: 100%;
+}
+
+.menu {
+  background: rgb(255, 255, 255);
+  border-radius: 3px;
+  color:#ffffff;
+  height: 100%; /* Ocupa todo el alto de la celda del grid */
+}
+
+.menu1 .imagen .t1{
+  color: #ffffff;
+  font-size: 20px;
+}
+.menu1 .imagen .t2{
+  color: #009dff;
+  font-size: 20px;
+}
+.menu1 .imagen{
+  margin-bottom: 100px;
+}
+
+.menu1 {
+  background-color: #001b65;
+  overflow-y: auto; /* Permite scroll si el menú es muy largo */
+  color: #ffffff;
+ 
+}
+
+.menu-bar {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 50px 20px;
+  /* Quitamos margin-top, el padding ya da espacio */
+}
+.menu-bar a button{
+  background-color: #ff5601;
+  color: #e2e8f0;
+  font-weight: bold;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+ background: transparent;
+  border: none;
+ color: #ffffff;
+  font-size: 15px;
+  font-weight:bold;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 25px 6px; /* Reducimos padding vertical para que quepan más */
+  cursor: pointer;
+  border-radius: 10px;
+  text-align: left;
+  width: 100%;
+  transition: background 0.3s, color 0.3s;
+}
+
+.menu-item:hover {
+  background-color: #001e51;
+}
+
+.menu-item.active {
+  background-color: #009dff;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* El área de contenido */
+.menu2 {
+  position: relative; 
+  overflow-y: auto; /* Permite scroll en el contenido */
+  height: 100vh; /* Asegura que ocupe todo el alto */
+}
+
+/* Overlay de contenido */
+.menu2::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffffe6; 
+  z-index: 1;
+}
+
+/* Contenido interno */
+.menu2 > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Estilo del Logo (Mejorado) */
+
+
+/* --- (Quitamos h8, no es una etiqueta HTML estándar) --- */
+
+
+/* --- AÑADIMOS ESTILOS RESPONSIVE PARA MÓVIL --- */
+
+/* Botones de menú móvil (ocultos en desktop) */
+.mobile-menu-toggle,
+.mobile-menu-close,
+.mobile-menu-overlay {
+  display: none;
+}
+
+/* --- REGLA MÁGICA: PANTALLAS DE TABLET HACIA ABAJO --- */
+@media (max-width: 768px) {
+
+  /* 1. El grid se convierte en 1 sola columna */
+  .grid-container {
+    grid-template-columns: 1fr; 
+  }
+
+  /* 2. El botón de hamburguesa se muestra */
+  .mobile-menu-toggle {
+    max-width: 50px;
+    display: flex;
+    position: fixed; /* Se queda fijo en la pantalla */
+    
+    z-index: 100; /* Encima del overlay de contenido */
+    background: #001e51;
+    color: white;
+    border: none;
+    font-size: 24px;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  /* 3. La barra lateral se oculta fuera de la pantalla */
+  .menu1 {
+    position: fixed;
+    left: -270px; /* Oculto 270px a la izquierda */
+    top: 0;
+    width: 250px; /* Mismo ancho que en desktop */
+    height: 100vh;
+    z-index: 1001; /* Encima de todo */
+    transition: left 0.3s ease-in-out;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+  }
+
+  /* 4. Clase que 'activa' el menú, moviéndolo a la vista */
+  .menu1.mobile-menu-open {
+    left: 0; /* Se desliza a la posición 0 */
+  }
+
+  /* 5. El overlay oscuro se muestra */
+  .mobile-menu-overlay {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000; /* Debajo del menú, encima del contenido */
+  }
+
+  /* 6. El botón de cerrar 'X' se muestra */
+  .mobile-menu-close {
+    display: block;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 10px;
+    margin-left: auto; /* Lo empuja a la derecha */
+  }
+
+  /* 7. El logo en móvil necesita menos espacio superior */
+  .menu-bar {
+    padding-top: 10px; /* Menos padding arriba */
+  }
+
+  /* 8. Damos espacio al contenido para que no lo tape el botón de hamburguesa */
+  .menu2 {
+    padding-top: 80px; 
+  }
+}

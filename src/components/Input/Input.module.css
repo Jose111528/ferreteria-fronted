@@ -1,0 +1,48 @@
+.inputContainer {
+  
+  width: 100%;
+  margin: 20px 0;
+}
+
+.inputWrapper {
+  position: relative;
+}
+
+.inputBox {
+  width: 95%;
+  padding: 12px;
+ 
+  border-radius: 10px;
+color:#001b65;
+  background-color:#ffffff;
+ 
+  outline: none;
+  transition: 0.3s;
+}
+
+
+.inputWrapper label {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #001b65;
+  font-size: medium;
+  pointer-events: none;
+  transition: 0.5s ease-in-out;
+  font-weight: 700;
+}
+
+.inputBox:focus + label,
+.inputBox:not(:placeholder-shown) + label {
+  top: -5px;
+  font-size: 13px;
+  color: #001b65;
+
+}
+
+
+.inputBox:hover{
+  background-color: rgb(231, 231, 231);
+  color: black;
+}

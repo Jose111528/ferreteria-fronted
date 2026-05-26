@@ -1,0 +1,85 @@
+/* * El ".container" ya no es una caja.
+ * Es solo un contenedor lógico.
+ * Todas las propiedades de "caja" (background, padding, etc.)
+ * fueron eliminadas para heredar las de .app-box en App.css
+*/
+.container {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* * Eliminamos .container::before
+ * ya que estaba vacío y no se usaba.
+*/
+
+.errorMessage,
+.successMessage {
+  font-size: 0.875rem; /* 14px */
+  margin-top: 10px;
+  font-weight: 500;
+  text-align: left; /* Alineamos los mensajes */
+}
+
+.errorMessage {
+  color: #ff6b6b; /* Rojo más brillante */
+}
+
+.successMessage {
+  color: #69db7c; /* Verde más brillante */
+}
+
+.rememberMe {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between; /* Alinea "Recordar" a la izq y "Olvidé" a la der */
+  align-items: center;
+  flex-wrap: wrap; /* Permite que se apilen en pantallas muy chicas */
+  color: #f1f1f1; /* --- AÑADIDO: Color de texto para la etiqueta --- */
+  font-size: 0.875rem;
+}
+
+.rememberMe label {
+  cursor: pointer;
+}
+
+.rememberMe input {
+  margin-right: 5px;
+}
+
+.loginBtn {
+  width: 100%;
+  padding: 0.75rem;
+  background: #280998;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 1.5rem; /* --- Reducido --- */
+  font-size: 1rem;
+}
+
+.loginBtn:hover {
+  background: #3a1bad; /* Color sólido al hacer hover */
+}
+
+/* --- ESTILOS PARA LOS LINKS (Estaban en tu CSS original) --- */
+.forgotPassword,
+.signupLink {
+  color: #2c8ff9;
+  font-size: 0.875rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.signupText {
+  font-size: 0.875rem;
+  margin-top: 20px;
+  color: #f1f1f1; /* --- AÑADIDO: Color de texto --- */
+  text-align: center; /* Centramos este texto */
+}
+
+/* * Eliminamos los @media queries porque 
+ * al quitar el width fijo del .container,
+ * el formulario ya es 100% fluido y responsivo.
+*/

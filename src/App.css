@@ -1,0 +1,70 @@
+/* --- ESTILOS GLOBALES MEJORADOS --- */
+* {
+  box-sizing: border-box; /* Aplica esto a todos los elementos */
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%; /* Clave: Asegura que cubra la pantalla, PERO permite scroll si es necesario */
+  background-color: #ffffff;
+  font-family: sans-serif;
+}
+
+
+/* --- CAJA DEL LOGIN (Ya era casi perfecta) --- */
+.app-box {
+  background-color: #001e51;
+  border-radius: 15px;
+  color: rgb(255, 255, 255);
+  border: 2px solid rgb(0, 7, 70);
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.79);
+  text-align: center;
+  
+  /* ¡Esto ya era responsivo! Muy bien hecho. */
+  width: 100%;
+  max-width: 400px; 
+  
+  /* --- CAMBIO IMPORTANTE --- */
+  /* Añadimos padding para que el contenido (títulos, inputs) no se pegue a los bordes */
+  padding: 40px 20px; 
+}
+
+/* Título principal "JOSCIAN" */
+.app-title { /* Renombrado de h1 para ser específico */
+  /* El padding de .app-box ahora controla el espacio superior */
+  margin: 0 0 10px 0; 
+  font-size: 2.5rem; /* 40px. 'rem' es mejor para accesibilidad y responsive */
+}
+
+/* Subtítulo "INICIAR SESION" */
+.second-title { /* Renombrado de h3 */
+  font-size: 1rem; /* 16px */
+  font-weight: 800; /* '800px' era un error, se usa sin 'px' */
+  color: rgb(255, 255, 255);
+  margin: 0 0 25px 0; /* Controlamos el espacio inferior antes del login */
+  text-transform: uppercase; /* Opcional: hace que se vea más como título */
+}
+
+
+
+/* * --- AJUSTES FINOS PARA PANTALLAS PEQUEÑAS --- 
+ * Aunque 'max-width' ya hizo el 90% del trabajo, podemos
+ * refinar el padding y los textos para celulares.
+*/
+@media (max-width: 480px) {
+  .app-box {
+    /* Reducimos el padding en pantallas muy chicas */
+    padding: 30px 20px; 
+  }
+
+  .app-title {
+    font-size: 2.2rem; /* Hacemos el título un poco más pequeño */
+  }
+
+  .second-title {
+    font-size: 0.9rem; /* Y el subtítulo también */
+  }
+}
+

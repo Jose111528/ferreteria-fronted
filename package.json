@@ -1,0 +1,61 @@
+{
+  "name": "ferreteria-fronted",
+  "version": "0.1.0",
+  "homepage": "/pos",
+  "private": true,
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/material": "^6.4.11",
+    "@tanstack/react-table": "^8.21.3",
+    "axios": "^1.4.0",
+    "html2pdf.js": "^0.10.3",
+    "html5-qrcode": "^2.3.8",
+    "jspdf": "^3.0.1",
+    "jspdf-autotable": "^5.0.2",
+    "jwt-decode": "^4.0.0",
+    "lodash": "^4.17.21",
+    "lucide-react": "^0.484.0",
+    "qz-tray": "^2.2.5",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-icons": "^5.5.0",
+    "react-router-dom": "^7.13.1",
+    "react-scripts": "5.0.0",
+    "react-select": "^5.10.1",
+    "recharts": "^2.15.3",
+    "socket.io-client": "^4.8.1",
+    "sweetalert2": "^11.19.1"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "deploy": "npm run build && scp -P 65002 -r build/* u592378739@46.202.182.167:domains/joscian.com/public_html/public/pos"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "electron": "^35.2.1",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^4.0.14"
+  }
+}
